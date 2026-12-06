@@ -26,6 +26,7 @@ h2{font-size:24px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .note{margin-top:16px;font-size:14px;color:var(--mute)}
 .note b{color:var(--hot)}
+#ios-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center}#ios-help ol{padding-left:1.3em;max-width:70ch}#ios-help a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px;margin-top:28px}
 .app{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .head{display:flex;gap:14px;align-items:center}
@@ -55,7 +56,16 @@ footer{font-size:14px;color:var(--mute)}
       <button data-p="ios" aria-pressed="false">iOS</button>
     </div>
   </div>
-  <p class="note">Android: tap Download, then open the file to install. Your phone may ask you to allow installs from your browser first. iOS versions are coming later.</p>
+  <p class="note">Android: tap Download, then open the file to install. Your phone may ask you to allow installs from your browser first. iPhone: see the sideloading steps below.</p>
+  <details class="note" id="ios-help"><summary><b>How to install an iOS download (sideloading)</b></summary>
+    <ol>
+      <li>On a Windows PC or Mac, install <a href="https://sideloadly.io" target="_blank" rel="noopener">Sideloadly</a>. On Windows, also install iTunes from apple.com (not the Microsoft Store version).</li>
+      <li>Download the .ipa file from this page and plug your iPhone into the computer.</li>
+      <li>Drag the .ipa into Sideloadly, sign in with your Apple ID, and press Start.</li>
+      <li>On the iPhone: Settings, General, VPN &amp; Device Management, tap your Apple ID, then Trust. Then Settings, Privacy &amp; Security, turn on Developer Mode (the phone restarts).</li>
+      <li>With a free Apple ID the app stops opening after 7 days. Run Sideloadly again to renew it.</li>
+    </ol>
+  </details>
   <section class="grid" id="grid" aria-live="polite"></section>
 </main>
 <footer class="band" id="foot"></footer>
@@ -64,7 +74,7 @@ footer{font-size:14px;color:var(--mute)}
 // Edit this list to update the page. Leave url or updated empty ("") until known.
 const APPS=[
   {name:"KL Goals",desc:"Track goals and progress.",color:"#0b6e8a",placeholder:false,
-   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",version:"2.0.5",updated:"2026-12-06"},ios:{url:"",version:"",updated:""}},
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",version:"2.0.5",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5_unsigned.ipa",version:"2.0.5 (sideload)",updated:"2026-12-06"}},
   {name:"KL Travel",desc:"Plan and log trips.",color:"#ff2e7e",placeholder:false,
    android:{url:"https://play.google.com/store/apps/details?id=com.kl.travel",version:"Latest on Google Play",updated:""},ios:{url:"",version:"",updated:""}},
   {name:"KL Cooking",desc:"Recipes and cooking. Test build.",color:"#e8452c",placeholder:false,
