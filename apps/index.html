@@ -66,7 +66,7 @@ const APPS=[
   {name:"KL Goals",desc:"Track goals and progress.",color:"#0b6e8a",placeholder:false,
    android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",version:"2.0.5",updated:"2026-12-06"},ios:{url:"",version:"",updated:""}},
   {name:"KL Travel",desc:"Plan and log trips.",color:"#ff2e7e",placeholder:false,
-   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLTravel_v5.14.1.apk",version:"5.14.1",updated:"2026-12-01"},ios:{url:"",version:"",updated:""}},
+   android:{url:"https://play.google.com/store/apps/details?id=com.kl.travel",version:"Latest on Google Play",updated:""},ios:{url:"",version:"",updated:""}},
   {name:"KL Cooking",desc:"Recipes and cooking. Test build.",color:"#e8452c",placeholder:false,
    android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10_debug.apk",version:"1.10",updated:"2026-12-06"},ios:{url:"",version:"",updated:""}},
   {name:"KL Forms",desc:"Fill in and keep forms.",color:"#3b4fd8",placeholder:false,
@@ -84,9 +84,9 @@ const safe=u=>/^https:\/\//i.test(u||"")?u:"";
 let plat="all";
 const row=(k,label,p)=>{const u=safe(p.url);const bits=[];
   if(p.version)bits.push("Version "+esc(p.version));
-  bits.push(p.updated?'Last changed <time datetime="'+esc(p.updated)+'">'+esc(fmt(p.updated))+'</time>':"Last changed: not set");
+  if(p.updated||!/play\.google/.test(p.url||""))bits.push(p.updated?'Last changed <time datetime="'+esc(p.updated)+'">'+esc(fmt(p.updated))+'</time>':"Last changed: not set");
   return '<div class="plat">'+ICON[k]+'<span class="pname">'+label+'</span>'+
-    (u?'<a class="dl" href="'+esc(u)+'" target="_blank" rel="noopener">Download</a>':'<span class="dl off" aria-disabled="true">Coming soon</span>')+
+    (u?'<a class="dl" href="'+esc(u)+'" target="_blank" rel="noopener">'+(/play\.google/.test(u)?"Get it on Google Play":"Download")+'</a>':'<span class="dl off" aria-disabled="true">Coming soon</span>')+
     '<span class="meta">'+bits.join(" · ")+'</span></div>'};
 const render=()=>{const q=document.getElementById("q").value.trim().toLowerCase();
   const list=APPS.filter(a=>!q||(a.name+" "+a.desc).toLowerCase().includes(q));
