@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KL App Downloads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a tidy personal release shelf, plain and useful
+   IDEA: a release ledger, each app a card with two platform rows
+   PICTURE: the shelf itself, Android and iOS side by side per app
+   COLOUR and TYPE: ice ground, ink text, one hot pink accent; Space Grotesk + Inter
+   LAYOUT: modest title, search, then the cards in a wrapping grid */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dbe6,#1c4a5c);--mute:light-dark(#3f6170,#9cc0cc);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#5fd6a9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:24px;font-weight:700}
+.lede{color:var(--mute);max-width:64ch;margin:12px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.bar input{flex:1 1 260px;font:16px Inter,sans-serif;padding:12px 14px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.bar input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{margin-top:16px;font-size:14px;color:var(--mute)}
+.note b{color:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px;margin-top:28px}
+.app{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.head{display:flex;gap:14px;align-items:center}
+.ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;color:#fff}
+.desc{color:var(--mute);font-size:15px;margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--hot);border:1.5px solid var(--hot);border-radius:99px;padding:1px 10px;margin-top:6px}
+.plat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1.5px solid var(--line);padding-top:14px}
+.plat svg{width:28px;height:28px;grid-row:span 2}
+.pname{font-weight:600}
+.meta{font-size:14px;color:var(--mute);grid-column:2}
+.meta time{white-space:nowrap}
+.dl{grid-row:span 2;font:600 15px Inter,sans-serif;text-decoration:none;min-height:44px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;white-space:nowrap;background:var(--hot);color:#fff}
+.dl.off{background:transparent;color:var(--mute);border:1.5px dashed var(--line);cursor:not-allowed}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.app{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.app{animation:none}}
+footer{font-size:14px;color:var(--mute)}
+</style></head><body>
+<main class="band">
+  <h1>KL app downloads</h1>
+  <p class="lede">Every app in one place, with the Android and iOS builds side by side and the date each one last changed.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search apps" aria-label="Search apps">
+    <div class="seg" role="group" aria-label="Platform">
+      <button data-p="all" aria-pressed="true">Both</button>
+      <button data-p="android" aria-pressed="false">Android</button>
+      <button data-p="ios" aria-pressed="false">iOS</button>
+    </div>
+  </div>
+  <p class="note">Android: tap Download, then open the file to install. Your phone may ask you to allow installs from your browser first. iOS versions are coming later.</p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+<footer class="band" id="foot"></footer>
+<script>
+{
+// Edit this list to update the page. Leave url or updated empty ("") until known.
+const APPS=[
+  {name:"KL Goals",desc:"Track goals and progress.",color:"#0b6e8a",placeholder:false,
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",version:"2.0.5",updated:"2026-12-06"},ios:{url:"",version:"",updated:""}},
+  {name:"KL Travel",desc:"Plan and log trips.",color:"#ff2e7e",placeholder:false,
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLTravel_v5.14.1.apk",version:"5.14.1",updated:"2026-12-01"},ios:{url:"",version:"",updated:""}},
+  {name:"KL Cooking",desc:"Recipes and cooking. Test build.",color:"#e8452c",placeholder:false,
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10_debug.apk",version:"1.10",updated:"2026-12-06"},ios:{url:"",version:"",updated:""}},
+  {name:"KL Forms",desc:"Fill in and keep forms.",color:"#3b4fd8",placeholder:false,
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.19.0.apk",version:"4.19.0",updated:"2026-12-04"},ios:{url:"",version:"",updated:""}},
+  {name:"KL Debt Payoff",desc:"Plan paying off debt.",color:"#0b7a5a",placeholder:false,
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.3.apk",version:"1.1.3",updated:"2026-12-06"},ios:{url:"",version:"",updated:""}}
+];
+const ICON={
+  android:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M6 10h12v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6.3 9a5.7 5.7 0 0 1 11.4 0zM9.5 6.6a.7.7 0 1 0 0 .01zM14.5 6.6a.7.7 0 1 0 0 .01zM7.5 3.6l1.3 2M16.5 3.6l-1.3 2" stroke="#3ddc84" stroke-width="1"/></svg>',
+  ios:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>'
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})};
+const safe=u=>/^https:\/\//i.test(u||"")?u:"";
+let plat="all";
+const row=(k,label,p)=>{const u=safe(p.url);const bits=[];
+  if(p.version)bits.push("Version "+esc(p.version));
+  bits.push(p.updated?'Last changed <time datetime="'+esc(p.updated)+'">'+esc(fmt(p.updated))+'</time>':"Last changed: not set");
+  return '<div class="plat">'+ICON[k]+'<span class="pname">'+label+'</span>'+
+    (u?'<a class="dl" href="'+esc(u)+'" target="_blank" rel="noopener">Download</a>':'<span class="dl off" aria-disabled="true">Coming soon</span>')+
+    '<span class="meta">'+bits.join(" · ")+'</span></div>'};
+const render=()=>{const q=document.getElementById("q").value.trim().toLowerCase();
+  const list=APPS.filter(a=>!q||(a.name+" "+a.desc).toLowerCase().includes(q));
+  document.getElementById("grid").innerHTML=list.length?list.map(a=>'<article class="app"><div class="head"><div class="ico" style="background:'+esc(a.color)+'">'+esc(a.name.slice(0,2))+'</div><div><h2>'+esc(a.name)+'</h2>'+(a.placeholder?'<span class="tag">Needs details</span>':'')+'</div></div><p class="desc">'+esc(a.desc)+'</p>'+
+    (plat!=="ios"?row("android","Android",a.android):"")+(plat!=="android"?row("ios","iOS",a.ios):"")+'</article>').join(""):'<p class="empty">No apps match that search.</p>';
+  const dates=APPS.flatMap(a=>[a.android.updated,a.ios.updated]).filter(Boolean).sort();
+  document.getElementById("foot").textContent=APPS.length+" apps listed"+(dates.length?" · newest change "+fmt(dates[dates.length-1]):" · no dates filled in yet");
+};
+document.getElementById("q").addEventListener("input",render);
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{plat=b.dataset.p;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+render();
+}
+</script>
+</body></html>
