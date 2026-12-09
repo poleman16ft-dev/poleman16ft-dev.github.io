@@ -36,7 +36,7 @@ h2{font-size:24px;font-weight:700}
 .plat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1.5px solid var(--line);padding-top:14px}
 .plat svg{width:28px;height:28px;grid-row:span 2}
 .pname{font-weight:600}
-.meta{font-size:14px;color:var(--mute);grid-column:2}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{font-size:14px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}.chip.side{color:var(--hot);border-color:var(--hot);background:transparent}
 .meta time{white-space:nowrap}
 .dl{grid-row:span 2;font:600 15px Inter,sans-serif;text-decoration:none;min-height:44px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;white-space:nowrap;background:var(--hot);color:#fff}
 .dl.off{background:transparent;color:var(--mute);border:1.5px dashed var(--line);cursor:not-allowed}
@@ -98,15 +98,15 @@ footer{font-size:14px;color:var(--mute)}
 // Edit this list to update the page. Leave url or updated empty ("") until known.
 const APPS=[
   {name:"KL Goals",desc:"Track goals and progress.",color:"#0b6e8a",placeholder:false,
-   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",version:"2.0.5",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5_unsigned.ipa",version:"2.0.5 (sideload)",updated:"2026-12-06"}},
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",version:"2.0.5",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5_unsigned.ipa",version:"2.0.5",updated:"2026-12-06"}},
   {name:"KL Travel",desc:"Plan and log trips.",color:"#ff2e7e",placeholder:false,
-   android:{url:"https://play.google.com/store/apps/details?id=com.kl.travel",version:"Latest on Google Play",updated:""},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLTravel_v5.15.0_unsigned.ipa",version:"5.15.0 (sideload)",updated:"2026-12-06"}},
+   android:{url:"https://play.google.com/store/apps/details?id=com.kl.travel",version:"",updated:"2026-12-05"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLTravel_v5.15.0_unsigned.ipa",version:"5.15.0",updated:"2026-12-06"}},
   {name:"KL Cooking",desc:"Recipes and cooking. Test build.",color:"#e8452c",placeholder:false,
-   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10_debug.apk",version:"1.10",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10.0_unsigned.ipa",version:"1.10.0 (sideload)",updated:"2026-12-06"}},
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10_debug.apk",version:"1.10",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10.0_unsigned.ipa",version:"1.10.0",updated:"2026-12-06"}},
   {name:"KL Forms",desc:"Fill in and keep forms.",color:"#3b4fd8",placeholder:false,
-   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.19.0.apk",version:"4.19.0",updated:"2026-12-04"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLForms_v4.19.0_unsigned.ipa",version:"4.19.0 (sideload)",updated:"2026-12-06"}},
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.19.0.apk",version:"4.19.0",updated:"2026-12-04"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLForms_v4.19.0_unsigned.ipa",version:"4.19.0",updated:"2026-12-06"}},
   {name:"KL Debt Payoff",desc:"Plan paying off debt.",color:"#0b7a5a",placeholder:false,
-   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.3.apk",version:"1.1.3",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.3_unsigned.ipa",version:"1.1.3 (sideload)",updated:"2026-12-06"}}
+   android:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.3.apk",version:"1.1.3",updated:"2026-12-06"},ios:{url:"https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.3_unsigned.ipa",version:"1.1.3",updated:"2026-12-06"}}
 ];
 const ICON={
   android:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M6 10h12v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6.3 9a5.7 5.7 0 0 1 11.4 0zM9.5 6.6a.7.7 0 1 0 0 .01zM14.5 6.6a.7.7 0 1 0 0 .01zM7.5 3.6l1.3 2M16.5 3.6l-1.3 2" stroke="#3ddc84" stroke-width="1"/></svg>',
@@ -116,12 +116,13 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmt=d=>{if(!d)return"";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})};
 const safe=u=>/^https:\/\//i.test(u||"")?u:"";
 let plat="all";
-const row=(k,label,p)=>{const u=safe(p.url);const bits=[];
-  if(p.version)bits.push("Version "+esc(p.version));
-  if(p.updated||!/play\.google/.test(p.url||""))bits.push(p.updated?'Last changed <time datetime="'+esc(p.updated)+'">'+esc(fmt(p.updated))+'</time>':"Last changed: not set");
+const row=(k,label,p)=>{const u=safe(p.url);const play=/play\.google/.test(u);
+  const ver=p.version?'Version '+esc(p.version):(play?'Version: see Google Play':'Version: not set');
+  const upd=p.updated?'Updated <time datetime="'+esc(p.updated)+'">'+esc(fmt(p.updated))+'</time>'+(play?' on Google Play':''):'Updated: not set';
+  const side=k==="ios"&&u?'<span class="chip side">Sideload</span>':'';
   return '<div class="plat">'+ICON[k]+'<span class="pname">'+label+'</span>'+
-    (u?'<a class="dl" href="'+esc(u)+'" target="_blank" rel="noopener">'+(/play\.google/.test(u)?"Get it on Google Play":"Download")+'</a>':'<span class="dl off" aria-disabled="true">Coming soon</span>')+
-    '<span class="meta">'+bits.join(" · ")+'</span></div>'};
+    (u?'<a class="dl" href="'+esc(u)+'" target="_blank" rel="noopener">'+(play?"Get it on Google Play":"Download")+'</a>':'<span class="dl off" aria-disabled="true">Coming soon</span>')+
+    '<span class="meta"><span class="chip">'+ver+'</span><span class="chip">'+upd+'</span>'+side+'</span></div>'};
 const render=()=>{const q=document.getElementById("q").value.trim().toLowerCase();
   const list=APPS.filter(a=>!q||(a.name+" "+a.desc).toLowerCase().includes(q));
   document.getElementById("grid").innerHTML=list.length?list.map(a=>'<article class="app"><div class="head"><div class="ico" style="background:'+esc(a.color)+'">'+esc(a.name.slice(0,2))+'</div><div><h2>'+esc(a.name)+'</h2>'+(a.placeholder?'<span class="tag">Needs details</span>':'')+'</div></div><p class="desc">'+esc(a.desc)+'</p>'+
