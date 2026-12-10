@@ -73,7 +73,7 @@ def main():
                     continue
                 path = {f: os.path.join(tmp, f) for f in files}
                 vers = {f: (ver_from_ipa(path[f]) if f.endswith(".ipa") else ver_from_apk(path[f])) or ver_from_name(f) for f in files}
-                best = max(files, key=lambda f: vkey(vers[f]))
+                best = max(sorted(files), key=lambda f: (vkey(vers[f]), bool(vers[f]) and vers[f] in f))
                 ver = vers[best]
                 if src.get("private"):
                     stem, ext = os.path.splitext(best)
