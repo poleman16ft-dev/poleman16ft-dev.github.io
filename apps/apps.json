@@ -1,0 +1,137 @@
+{
+  "updated_by": "edit by hand, or .github/workflows/sync-apps.yml updates entries that have a source",
+  "apps": [
+    {
+      "name": "KL Goals",
+      "desc": "Track goals and progress.",
+      "color": "#0b6e8a",
+      "android": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5.apk",
+        "version": "2.0.5",
+        "updated": "2026-12-06"
+      },
+      "ios": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.0.5_unsigned.ipa",
+        "version": "2.0.5",
+        "updated": "2026-12-06",
+        "source": {
+          "repo": "poleman16ft-dev/KLGoals",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": true
+        }
+      }
+    },
+    {
+      "name": "KL Travel",
+      "desc": "Plan and log trips.",
+      "color": "#ff2e7e",
+      "android": {
+        "url": "https://play.google.com/store/apps/details?id=com.kl.travel",
+        "version": "",
+        "updated": "2026-12-05"
+      },
+      "ios": {
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLTravel-iOS/ipa-builds/KLTravel_v5.15.0_unsigned.ipa",
+        "version": "5.15.0",
+        "updated": "2026-12-06",
+        "source": {
+          "repo": "poleman16ft-dev/KLTravel-iOS",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": false
+        }
+      }
+    },
+    {
+      "name": "KL Cooking",
+      "desc": "Recipes and cooking. Test build.",
+      "color": "#e8452c",
+      "android": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10_debug.apk",
+        "version": "1.10",
+        "updated": "2026-12-06"
+      },
+      "ios": {
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/klcooking-ios/ipa-builds/KLCooking_v1.10.0_unsigned.ipa",
+        "version": "1.10.0",
+        "updated": "2026-12-05",
+        "source": {
+          "repo": "poleman16ft-dev/klcooking-ios",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": false
+        }
+      }
+    },
+    {
+      "name": "KL Forms",
+      "desc": "Fill in and keep forms.",
+      "color": "#3b4fd8",
+      "android": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.19.0.apk",
+        "version": "4.19.0",
+        "updated": "2026-12-04"
+      },
+      "ios": {
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLForms-iOS/ipa-builds/KLForms_v4.19.2_unsigned.ipa",
+        "version": "4.19.2",
+        "updated": "2026-12-09",
+        "source": {
+          "repo": "poleman16ft-dev/KLForms-iOS",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": false
+        }
+      }
+    },
+    {
+      "name": "KL Debt Payoff",
+      "desc": "Plan paying off debt.",
+      "color": "#0b7a5a",
+      "android": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.3.apk",
+        "version": "1.1.3",
+        "updated": "2026-12-06"
+      },
+      "ios": {
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLDebtPayoff-iOS/ipa-builds/KLDebtPayoff_v1.1.3_unsigned.ipa",
+        "version": "1.1.3",
+        "updated": "2026-12-06",
+        "source": {
+          "repo": "poleman16ft-dev/KLDebtPayoff-iOS",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": false
+        }
+      }
+    },
+    {
+      "name": "KL Coloring",
+      "desc": "Turn a photo into a coloring page and color it in. Test build.",
+      "color": "#d97706",
+      "android": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.2.3_debug.apk",
+        "version": "1.2.3",
+        "updated": "2026-12-09",
+        "source": {
+          "repo": "poleman16ft-dev/KLColoring",
+          "branch": "apk-builds",
+          "ext": ".apk",
+          "private": true
+        }
+      },
+      "ios": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.2.2_unsigned.ipa",
+        "version": "1.2.2",
+        "updated": "2026-12-09",
+        "source": {
+          "repo": "poleman16ft-dev/KLColoring-iOS",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": true
+        }
+      }
+    }
+  ]
+}
