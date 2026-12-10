@@ -111,9 +111,9 @@
       "desc": "Turn a photo into a coloring page and color it in. Test build.",
       "color": "#d97706",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.4.apk",
-        "version": "1.4",
-        "updated": "2026-12-09",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.4.1.apk",
+        "version": "1.4.1",
+        "updated": "2026-12-10",
         "source": {
           "repo": "poleman16ft-dev/KLColoring",
           "branch": "apk-builds",
@@ -122,9 +122,9 @@
         }
       },
       "ios": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.4_unsigned.ipa",
-        "version": "1.4",
-        "updated": "2026-12-09",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.4.1_unsigned.ipa",
+        "version": "1.4.1",
+        "updated": "2026-12-10",
         "source": {
           "repo": "poleman16ft-dev/KLColoring-iOS",
           "branch": "ipa-builds",

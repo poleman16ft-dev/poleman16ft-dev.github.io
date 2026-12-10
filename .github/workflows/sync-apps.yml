@@ -3,7 +3,7 @@
 name: Sync app versions
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
