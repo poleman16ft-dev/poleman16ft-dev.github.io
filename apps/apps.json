@@ -122,8 +122,8 @@
         }
       },
       "ios": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.2.2_unsigned.ipa",
-        "version": "1.2.2",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.4_unsigned.ipa",
+        "version": "1.4",
         "updated": "2026-12-09",
         "source": {
           "repo": "poleman16ft-dev/KLColoring-iOS",
