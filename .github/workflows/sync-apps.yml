@@ -1,0 +1,39 @@
+# Keeps the downloads page current: every hour, reads each app's build branch and updates
+# apps/apps.json (version, date, link) and, for private repos, the copied file.
+name: Sync app versions
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/sync_apps.py", ".github/workflows/sync-apps.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: sync-apps
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the latest builds
+        id: sync
+        env:
+          APPS_READ_TOKEN: ${{ secrets.APPS_READ_TOKEN }}
+        run: python3 .github/scripts/sync_apps.py
+      - name: Commit changes
+        if: steps.sync.outputs.changed != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A apps
+          git commit -qm "Update app versions: ${{ steps.sync.outputs.changed }}"
+          git push
+      - name: Republish the site
+        if: steps.sync.outputs.changed != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; the next push will publish it."
