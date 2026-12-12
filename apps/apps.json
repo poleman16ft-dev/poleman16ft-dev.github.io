@@ -98,7 +98,7 @@
         "updated": "2026-12-11"
       },
       "ios": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.4_unsigned.ipa",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLDebtPayoff-iOS/ipa-builds/KLDebtPayoff_v1.1.4_unsigned.ipa",
         "version": "1.1.4",
         "updated": "2026-12-11",
         "source": {
