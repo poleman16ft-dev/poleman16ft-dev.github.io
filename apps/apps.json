@@ -135,6 +135,27 @@
           "private": true
         }
       }
+    },
+    {
+      "name": "KL Shipping",
+      "desc": "Finds order and shipping emails and shows what's on the way.",
+      "color": "#7c3aed",
+      "android": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.0.apk",
+        "version": "1.0",
+        "updated": "2026-12-12"
+      },
+      "ios": {
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.0.0_unsigned.ipa",
+        "version": "1.0.0",
+        "updated": "2026-12-12",
+        "source": {
+          "repo": "poleman16ft-dev/KLShipping-iOS",
+          "branch": "ipa-builds",
+          "ext": ".ipa",
+          "private": true
+        }
+      }
     }
   ]
 }
