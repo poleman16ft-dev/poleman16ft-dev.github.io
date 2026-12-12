@@ -48,9 +48,9 @@
       "desc": "Recipes and cooking. Test build.",
       "color": "#e8452c",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.10_debug.apk",
-        "version": "1.10",
-        "updated": "2026-12-06"
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.11.apk",
+        "version": "1.11",
+        "updated": "2026-12-11"
       },
       "ios": {
         "url": "https://raw.githubusercontent.com/poleman16ft-dev/klcooking-ios/ipa-builds/KLCooking_v1.11.0_unsigned.ipa",
