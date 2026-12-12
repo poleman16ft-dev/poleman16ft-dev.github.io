@@ -15,7 +15,7 @@ SITE = "https://poleman16ft-dev.github.io/apps/downloads/"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "apps", "apps.json")
 DL = os.path.join(ROOT, "apps", "downloads")
-TOKEN = os.environ.get("APPS_READ_TOKEN", "")
+TOKEN = os.environ.get("APPS_READ_TOKEN", "").strip()
 
 def vkey(v):
     return [int(x) for x in re.findall(r"\d+", v or "")] or [0]
