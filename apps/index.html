@@ -33,12 +33,15 @@ h2{font-size:24px;font-weight:700}
 .ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;color:#fff}
 .desc{color:var(--mute);font-size:15px;margin:0}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--hot);border:1.5px solid var(--hot);border-radius:99px;padding:1px 10px;margin-top:6px}
-.plat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1.5px solid var(--line);padding-top:14px}
-.plat svg{width:28px;height:28px;grid-row:span 2}
+.app{container-type:inline-size}
+.plat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ico name btn" "ico meta btn";gap:4px 14px;align-items:center;border-top:1.5px solid var(--line);padding-top:14px}
+.plat svg{width:28px;height:28px;grid-area:ico}
+.pname{grid-area:name}
+@container (max-width:460px){.plat{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ico name" "ico meta" "btn btn";row-gap:6px}.plat .dl{justify-self:stretch;justify-content:center;margin-top:8px}}
 .pname{font-weight:600}
-.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{font-size:14px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}.chip.side{color:var(--hot);border-color:var(--hot);background:transparent}
+.meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{font-size:14px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;overflow-wrap:anywhere}.chip.side{color:var(--hot);border-color:var(--hot);background:transparent}
 .meta time{white-space:nowrap}
-.dl{grid-row:span 2;font:600 15px Inter,sans-serif;text-decoration:none;min-height:44px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;white-space:nowrap;background:var(--hot);color:#fff}
+.dl{grid-area:btn;justify-self:end;font:600 15px Inter,sans-serif;text-decoration:none;min-height:44px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;white-space:nowrap;background:var(--hot);color:#fff}
 .dl.off{background:transparent;color:var(--mute);border:1.5px dashed var(--line);cursor:not-allowed}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .app{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
