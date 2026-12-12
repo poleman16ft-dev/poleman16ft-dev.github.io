@@ -7,6 +7,8 @@ and the branch's last commit date (America/Chicago), and point the download at i
 Public repos are linked directly; private repos' files are copied into apps/downloads/
 because their links only work for signed-in owners. Private repos need the
 APPS_READ_TOKEN secret; without it they are skipped.
+Entries with a "play" source (package name) read the version and update date from the
+Google Play listing. A source never moves an entry to an older version than it shows.
 """
 import datetime, glob, json, os, plistlib, re, shutil, subprocess, sys, tempfile, zipfile
 from zoneinfo import ZoneInfo
@@ -51,6 +53,18 @@ def clone(repo, branch, private, dest):
     out = subprocess.run(["git", "-C", dest, "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True).stdout.strip()
     return datetime.datetime.fromisoformat(out).astimezone(ZoneInfo("America/Chicago")).date().isoformat()
 
+def play_info(pkg):
+    import urllib.request
+    req = urllib.request.Request(f"https://play.google.com/store/apps/details?id={pkg}&hl=en_US&gl=US",
+                                 headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"})
+    h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+    v = re.search(r'"141":\[\[\["([^"]+)"\]\]', h)
+    t = re.search(r'"146":\[\["[^"]*",\[(\d+)', h)
+    if not v or not t:
+        raise RuntimeError("version or date not found on the Play listing")
+    date = datetime.datetime.fromtimestamp(int(t.group(1)), ZoneInfo("America/Chicago")).date().isoformat()
+    return v.group(1), date
+
 def main():
     data = json.load(open(DATA))
     changed = []
@@ -61,6 +75,18 @@ def main():
             if not src:
                 continue
             label = f'{app["name"]} {plat}'
+            if src.get("play"):
+                try:
+                    ver, date = play_info(src["play"])
+                    if e.get("version") == ver and e.get("updated") == date:
+                        print(f"ok   {label}: {ver} ({date}) Google Play")
+                    else:
+                        e.update(version=ver, updated=date)
+                        changed.append(f"{label} {ver}")
+                        print(f"NEW  {label}: {ver} ({date}) Google Play")
+                except Exception as ex:
+                    print(f"FAIL {label}: {ex}", file=sys.stderr)
+                continue
             if src.get("private") and not TOKEN:
                 print(f"skip {label}: private repo and no APPS_READ_TOKEN")
                 continue
@@ -75,6 +101,9 @@ def main():
                 vers = {f: (ver_from_ipa(path[f]) if f.endswith(".ipa") else ver_from_apk(path[f])) or ver_from_name(f) for f in files}
                 best = max(sorted(files), key=lambda f: (vkey(vers[f]), bool(vers[f]) and vers[f] in f))
                 ver = vers[best]
+                if ver and e.get("version") and vkey(e["version"]) > vkey(ver):
+                    print(f"keep {label}: page has {e['version']}, newer than {ver} on {src['branch']}")
+                    continue
                 if src.get("private"):
                     stem, ext = os.path.splitext(best)
                     if ver and ver not in stem:
