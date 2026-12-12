@@ -74,9 +74,9 @@
         "updated": "2026-12-04"
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLForms-iOS/ipa-builds/KLForms_v4.19.6_unsigned.ipa",
-        "version": "4.19.6",
-        "updated": "2026-12-10",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLForms-iOS/ipa-builds/KLForms_v4.19.7_unsigned.ipa",
+        "version": "4.19.7",
+        "updated": "2026-12-11",
         "source": {
           "repo": "poleman16ft-dev/KLForms-iOS",
           "branch": "ipa-builds",
