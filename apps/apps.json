@@ -53,9 +53,9 @@
         "updated": "2026-12-06"
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/klcooking-ios/ipa-builds/KLCooking_v1.10.0_unsigned.ipa",
-        "version": "1.10.0",
-        "updated": "2026-12-05",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/klcooking-ios/ipa-builds/KLCooking_v1.11.0_unsigned.ipa",
+        "version": "1.11.0",
+        "updated": "2026-12-11",
         "source": {
           "repo": "poleman16ft-dev/klcooking-ios",
           "branch": "ipa-builds",
