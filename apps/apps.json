@@ -178,8 +178,9 @@
         "version": "1.0.1",
         "updated": "2026-12-13",
         "source": {
-          "repo": "poleman16ft-dev/KLSpending-iOS",
-          "branch": "ipa-builds",
+          "repo": "poleman16ft-dev/KLBudget-iOS",
+          "release": "latest",
+          "asset": "KLBudget.ipa",
           "ext": ".ipa",
           "private": true
         }
