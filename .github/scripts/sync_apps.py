@@ -7,6 +7,7 @@ and the branch's last commit date (America/Chicago), and point the download at i
 Public repos are linked directly; private repos' files are copied into apps/downloads/
 because their links only work for signed-in owners. Private repos need the
 APPS_READ_TOKEN secret; without it they are skipped.
+A source with "release" (tag) and "asset" (file name) reads that GitHub release asset instead of a branch.
 Entries with a "play" source (package name) read the version and update date from the
 Google Play listing. A source never moves an entry to an older version than it shows.
 """
@@ -53,6 +54,22 @@ def clone(repo, branch, private, dest):
     out = subprocess.run(["git", "-C", dest, "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True).stdout.strip()
     return datetime.datetime.fromisoformat(out).astimezone(ZoneInfo("America/Chicago")).date().isoformat()
 
+def fetch_release(src, dest):
+    import urllib.request
+    hdr = {"Accept": "application/vnd.github+json", "User-Agent": "kl-apps-sync"}
+    if TOKEN:
+        hdr["Authorization"] = f"Bearer {TOKEN}"
+    api = f"https://api.github.com/repos/{src['repo']}/releases/tags/{src['release']}"
+    rel = json.load(urllib.request.urlopen(urllib.request.Request(api, headers=hdr), timeout=60))
+    asset = next((a for a in rel.get("assets", []) if a["name"] == src["asset"]), None)
+    if not asset:
+        raise RuntimeError(f"no {src['asset']} on release {src['release']}")
+    req = urllib.request.Request(asset["url"], headers=dict(hdr, Accept="application/octet-stream"))
+    with urllib.request.urlopen(req, timeout=300) as r, open(os.path.join(dest, asset["name"]), "wb") as f:
+        shutil.copyfileobj(r, f)
+    when = datetime.datetime.fromisoformat(asset["updated_at"].replace("Z", "+00:00"))
+    return when.astimezone(ZoneInfo("America/Chicago")).date().isoformat()
+
 def play_info(pkg):
     import urllib.request
     req = urllib.request.Request(f"https://play.google.com/store/apps/details?id={pkg}&hl=en_US&gl=US",
@@ -92,17 +109,20 @@ def main():
                 continue
             tmp = tempfile.mkdtemp()
             try:
-                date = clone(src["repo"], src["branch"], src.get("private"), tmp)
+                if src.get("release"):
+                    date = fetch_release(src, tmp)
+                else:
+                    date = clone(src["repo"], src["branch"], src.get("private"), tmp)
                 files = [f for f in os.listdir(tmp) if f.lower().endswith(src["ext"])]
                 if not files:
-                    print(f"skip {label}: no {src['ext']} on {src['branch']}")
+                    print(f"skip {label}: no {src['ext']} on {src.get('branch') or src.get('release')}")
                     continue
                 path = {f: os.path.join(tmp, f) for f in files}
                 vers = {f: (ver_from_ipa(path[f]) if f.endswith(".ipa") else ver_from_apk(path[f])) or ver_from_name(f) for f in files}
                 best = max(sorted(files), key=lambda f: (vkey(vers[f]), bool(vers[f]) and vers[f] in f))
                 ver = vers[best]
                 if ver and e.get("version") and vkey(e["version"]) > vkey(ver):
-                    print(f"keep {label}: page has {e['version']}, newer than {ver} on {src['branch']}")
+                    print(f"keep {label}: page has {e['version']}, newer than {ver} on {src.get('branch') or src.get('release')}")
                     continue
                 if src.get("private"):
                     stem, ext = os.path.splitext(best)
