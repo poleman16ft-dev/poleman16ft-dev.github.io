@@ -181,8 +181,8 @@
         }
       },
       "ios": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.1_unsigned.ipa",
-        "version": "1.0.1",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.3_unsigned.ipa",
+        "version": "1.0.3",
         "updated": "2026-12-13",
         "source": {
           "repo": "poleman16ft-dev/KLBudget-iOS",
