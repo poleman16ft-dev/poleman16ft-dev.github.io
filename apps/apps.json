@@ -35,9 +35,9 @@
         }
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLTravel-iOS/ipa-builds/KLTravel_v5.16.0_unsigned.ipa",
-        "version": "5.16.0",
-        "updated": "2026-12-11",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLTravel-iOS/ipa-builds/KLTravel_v5.17.1_unsigned.ipa",
+        "version": "5.17.1",
+        "updated": "2026-12-13",
         "source": {
           "repo": "poleman16ft-dev/KLTravel-iOS",
           "branch": "ipa-builds",
