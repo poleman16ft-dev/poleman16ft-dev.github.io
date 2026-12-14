@@ -7,7 +7,7 @@ and the branch's last commit date (America/Chicago), and point the download at i
 Public repos are linked directly; private repos' files are copied into apps/downloads/
 because their links only work for signed-in owners. Private repos need the
 APPS_READ_TOKEN secret; without it they are skipped.
-A source with "release" (tag) and "asset" (file name) reads that GitHub release asset instead of a branch.
+A source with "release" (a tag, or ":latest" for the newest release) and "asset" (file name) reads that GitHub release asset instead of a branch.
 Entries with a "play" source (package name) read the version and update date from the
 Google Play listing. A source never moves an entry to an older version than it shows.
 """
@@ -59,7 +59,8 @@ def fetch_release(src, dest):
     hdr = {"Accept": "application/vnd.github+json", "User-Agent": "kl-apps-sync"}
     if TOKEN:
         hdr["Authorization"] = f"Bearer {TOKEN}"
-    api = f"https://api.github.com/repos/{src['repo']}/releases/tags/{src['release']}"
+    tag = src["release"]
+    api = f"https://api.github.com/repos/{src['repo']}/releases/" + ("latest" if tag == ":latest" else f"tags/{tag}")
     rel = json.load(urllib.request.urlopen(urllib.request.Request(api, headers=hdr), timeout=60))
     asset = next((a for a in rel.get("assets", []) if a["name"] == src["asset"]), None)
     if not asset:

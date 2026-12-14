@@ -28,8 +28,8 @@
       "color": "#ff2e7e",
       "android": {
         "url": "https://play.google.com/store/apps/details?id=com.kl.travel",
-        "version": "5.16.0",
-        "updated": "2026-12-11",
+        "version": "5.17.1",
+        "updated": "2026-12-13",
         "source": {
           "play": "com.kl.travel"
         }
@@ -141,9 +141,16 @@
       "desc": "Finds order and shipping emails and shows what's on the way.",
       "color": "#7c3aed",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.0.apk",
-        "version": "1.0",
-        "updated": "2026-12-12"
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.1.apk",
+        "version": "1.1",
+        "updated": "2026-12-12",
+        "source": {
+          "repo": "poleman16ft-dev/KLShipping-Android",
+          "release": ":latest",
+          "asset": "KLShipping.apk",
+          "ext": ".apk",
+          "private": true
+        }
       },
       "ios": {
         "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.0.0_unsigned.ipa",
@@ -162,8 +169,8 @@
       "desc": "See where your money goes across your bank accounts and credit cards: a pie chart overview, daily, weekly and monthly views, money in vs money out, and spending by category.",
       "color": "#1d4ed8",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.1.apk",
-        "version": "1.0.1",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.6.apk",
+        "version": "1.0.6",
         "updated": "2026-12-13",
         "source": {
           "repo": "poleman16ft-dev/KLBudget",
