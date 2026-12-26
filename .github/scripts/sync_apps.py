@@ -83,8 +83,32 @@ def play_info(pkg):
     date = datetime.datetime.fromtimestamp(int(t.group(1)), ZoneInfo("America/Chicago")).date().isoformat()
     return v.group(1), date
 
+def check_token(repos):
+    """Print what GitHub thinks of APPS_READ_TOKEN, without printing the token."""
+    import urllib.request, urllib.error
+    if not TOKEN:
+        print("token: APPS_READ_TOKEN is not set")
+        return
+    kind = ("fine-grained (github_pat_)" if TOKEN.startswith("github_pat_") else
+            "classic (ghp_)" if TOKEN.startswith("ghp_") else "unrecognized format")
+    print(f"token: {len(TOKEN)} characters, {kind}")
+    def status(url):
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}", "User-Agent": "kl-apps-sync"})
+        try:
+            return urllib.request.urlopen(req, timeout=30).status
+        except urllib.error.HTTPError as ex:
+            return ex.code
+    s = status("https://api.github.com/rate_limit")
+    print("token: GitHub accepts it" if s == 200 else f"token: GitHub rejects it (HTTP {s}): expired, revoked or pasted wrong")
+    if s == 200:
+        for r in sorted(repos):
+            c = status(f"https://api.github.com/repos/{r}")
+            print(f"token: {r}: " + ("can read" if c == 200 else f"cannot read (HTTP {c}); add this repo to the token"))
+
 def main():
     data = json.load(open(DATA))
+    check_token({(e.get("source") or {}).get("repo") for a in data["apps"] for e in (a.get("android") or {}, a.get("ios") or {})
+                 if (e.get("source") or {}).get("private")})
     changed = []
     for app in data["apps"]:
         for plat in ("android", "ios"):
