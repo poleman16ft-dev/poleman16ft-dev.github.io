@@ -169,9 +169,9 @@
       "desc": "See where your money goes across your bank accounts and credit cards: a pie chart overview, daily, weekly and monthly views, money in vs money out, and spending by category.",
       "color": "#1d4ed8",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.6.apk",
-        "version": "1.0.6",
-        "updated": "2026-12-13",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.8.apk",
+        "version": "1.0.8",
+        "updated": "2026-12-15",
         "source": {
           "repo": "poleman16ft-dev/KLBudget",
           "release": "latest",
@@ -181,7 +181,7 @@
         }
       },
       "ios": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.3_unsigned.ipa",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.3.ipa",
         "version": "1.0.3",
         "updated": "2026-12-13",
         "source": {
