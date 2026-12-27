@@ -56,9 +56,9 @@
         "updated": "2026-12-11"
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/klcooking-ios/ipa-builds/KLCooking_v1.11.0_unsigned.ipa",
-        "version": "1.11.0",
-        "updated": "2026-12-11",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/klcooking-ios/ipa-builds/KLCooking_v1.11.1_unsigned.ipa",
+        "version": "1.11.1",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/klcooking-ios",
           "branch": "ipa-builds",
@@ -77,9 +77,9 @@
         "updated": "2026-12-11"
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLForms-iOS/ipa-builds/KLForms_v4.19.8_unsigned.ipa",
-        "version": "4.19.8",
-        "updated": "2026-12-11",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLForms-iOS/ipa-builds/KLForms_v4.20.1_unsigned.ipa",
+        "version": "4.20.1",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/KLForms-iOS",
           "branch": "ipa-builds",
@@ -98,9 +98,9 @@
         "updated": "2026-12-11"
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLDebtPayoff-iOS/ipa-builds/KLDebtPayoff_v1.1.4_unsigned.ipa",
-        "version": "1.1.4",
-        "updated": "2026-12-11",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLDebtPayoff-iOS/ipa-builds/KLDebtPayoff_v1.1.5_unsigned.ipa",
+        "version": "1.1.5",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/KLDebtPayoff-iOS",
           "branch": "ipa-builds",
