@@ -114,9 +114,9 @@
       "desc": "Turn a photo into a coloring page and color it in. Test build.",
       "color": "#b45309",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.8.apk",
-        "version": "1.8",
-        "updated": "2026-12-22",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLColoring_v1.8.1.apk",
+        "version": "1.8.1",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/KLColoring",
           "branch": "apk-builds",
@@ -141,9 +141,9 @@
       "desc": "Finds order and shipping emails and shows what's on the way.",
       "color": "#7c3aed",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.1.apk",
-        "version": "1.1",
-        "updated": "2026-12-12",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLShipping_v1.1.1.apk",
+        "version": "1.1.1",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/KLShipping-Android",
           "release": ":latest",
@@ -169,9 +169,9 @@
       "desc": "See where your money goes across your bank accounts and credit cards: a pie chart overview, daily, weekly and monthly views, money in vs money out, and spending by category.",
       "color": "#1d4ed8",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.8.apk",
-        "version": "1.0.8",
-        "updated": "2026-12-15",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLBudget_v1.0.9.apk",
+        "version": "1.0.9",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/KLBudget",
           "release": "latest",
