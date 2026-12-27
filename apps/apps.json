@@ -198,8 +198,8 @@
       "desc": "Tells you when to leave so you and a friend arrive at the same time. Test build.",
       "color": "#0012aa",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLMeetUp_v1.1.1.apk",
-        "version": "1.1.1",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLMeetUp_v1.2.apk",
+        "version": "1.2",
         "updated": "2026-12-26",
         "source": {
           "repo": "poleman16ft-dev/KLMeetUp",
