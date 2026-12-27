@@ -3,7 +3,7 @@
   "apps": [
     {
       "name": "KL Goals",
-      "desc": "Track goals and progress.",
+      "desc": "Money goals that keep themselves up to date: links your bank accounts and loans, shows each goal's progress and finish date, and works out how extra payments speed things up.",
       "color": "#0b6e8a",
       "android": {
         "url": "https://poleman16ft-dev.github.io/apps/downloads/KLGoals_v2.1.1.apk",
@@ -24,7 +24,7 @@
     },
     {
       "name": "KL Travel",
-      "desc": "Plan and log trips.",
+      "desc": "Your whole trip on one timeline: flights, hotels, drives and activities, with layover times, drive times, receipts and a \"Next up\" home screen widget.",
       "color": "#0369a1",
       "android": {
         "url": "https://play.google.com/store/apps/details?id=com.kl.travel",
@@ -48,7 +48,7 @@
     },
     {
       "name": "KL Cooking",
-      "desc": "Recipes and cooking. Test build.",
+      "desc": "Your own recipes with photos, a step-by-step cook mode with timers, and import from pasted text, web links or Google Sheets. Backs up to Google Drive. Test build.",
       "color": "#c8321b",
       "android": {
         "url": "https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.11.apk",
@@ -69,7 +69,7 @@
     },
     {
       "name": "KL Forms",
-      "desc": "Fill in and keep forms.",
+      "desc": "Build checklist forms, fill them in on site with Yes/No answers, notes, photos and the weather, then share the finished report as a PDF.",
       "color": "#3b4fd8",
       "android": {
         "url": "https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.19.8.apk",
@@ -90,7 +90,7 @@
     },
     {
       "name": "KL Debt Payoff",
-      "desc": "Plan paying off debt.",
+      "desc": "Tracks your credit card balance live with daily interest, logs payments, and shows how extra or one-time payments move your payoff date.",
       "color": "#0b7a5a",
       "android": {
         "url": "https://poleman16ft-dev.github.io/apps/downloads/KLDebtPayoff_v1.1.4.apk",
