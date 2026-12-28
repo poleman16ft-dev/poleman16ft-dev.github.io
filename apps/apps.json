@@ -28,8 +28,8 @@
       "color": "#0369a1",
       "android": {
         "url": "https://play.google.com/store/apps/details?id=com.kl.travel",
-        "version": "5.17.1",
-        "updated": "2026-12-13",
+        "version": "5.18.0",
+        "updated": "2026-12-27",
         "source": {
           "play": "com.kl.travel"
         },
@@ -37,9 +37,9 @@
         "apkVersion": "5.17.3"
       },
       "ios": {
-        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLTravel-iOS/ipa-builds/KLTravel_v5.17.1_unsigned.ipa",
-        "version": "5.17.1",
-        "updated": "2026-12-13",
+        "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLTravel-iOS/ipa-builds/KLTravel_v5.17.2_unsigned.ipa",
+        "version": "5.17.2",
+        "updated": "2026-12-27",
         "source": {
           "repo": "poleman16ft-dev/KLTravel-iOS",
           "branch": "ipa-builds",
