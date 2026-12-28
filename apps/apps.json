@@ -74,9 +74,9 @@
       "desc": "Build checklist forms, fill them in on site with Yes/No answers, notes, photos and the weather, then share the finished report as a PDF.",
       "color": "#3b4fd8",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.19.8.apk",
-        "version": "4.19.8",
-        "updated": "2026-12-11"
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KL_Forms_v4.20.2.apk",
+        "version": "4.20.2",
+        "updated": "2026-12-27"
       },
       "ios": {
         "url": "https://raw.githubusercontent.com/poleman16ft-dev/KLForms-iOS/ipa-builds/KLForms_v4.20.1_unsigned.ipa",
