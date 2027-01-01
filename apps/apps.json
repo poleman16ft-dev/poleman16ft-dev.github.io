@@ -53,8 +53,8 @@
       "desc": "Your own recipes with photos, a step-by-step cook mode with timers, and import from pasted text, web links or Google Sheets. Backs up to Google Drive. Test build.",
       "color": "#c8321b",
       "android": {
-        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.11.3.apk",
-        "version": "1.11.3",
+        "url": "https://poleman16ft-dev.github.io/apps/downloads/KLCooking_v1.11.4.apk",
+        "version": "1.11.4",
         "updated": "2027-01-01"
       },
       "ios": {
